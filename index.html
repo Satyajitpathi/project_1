@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Personal Expense Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>💰 Personal Expense Tracker</h1>
+    <small>By Satyajit Pathi</small>
+    <nav>
+      <button onclick="showSection('home')">🏠 Home</button>
+      <button onclick="showSection('details')">📑 Details</button>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+
+    <!-- Home Section -->
+    <section id="home" class="active">
+      <h2>➕ Add Daily Expense</h2>
+      <div class="input-row">
+        <input type="date" id="dateInput" />
+
+        <!-- Category Dropdown -->
+        <select id="categoryInput" required>
+          <option disabled selected>-- Choose Category --</option>
+          <option value="Food">🍔 Food</option>
+          <option value="Transport">🚌 Transport</option>
+          <option value="Shopping">🛍 Shopping</option>
+          <option value="Entertainment">🎬 Entertainment</option>
+          <option value="Bills">💡 Bills</option>
+          <option value="Groceries">🥦 Groceries</option>
+          <option value="Health">💊 Health</option>
+          <option value="Education">📚 Education</option>
+          <option value="Rent">🏠 Rent</option>
+          <option value="Travel">✈️ Travel</option>
+          <option value="Savings">💰 Savings</option>
+          <option value="Other">✨ Other</option>
+        </select>
+
+        <!-- Amount Input -->
+        <input 
+          type="number" 
+          id="amountInput" 
+          placeholder="💰 Amount" 
+          min="0" 
+          step="0.01" 
+          required 
+        />
+
+        <button onclick="addExpense()">Add</button>
+      </div>
+      
+    </section>
+
+    <!-- Details Section -->
+    <section id="details">
+      <h2>📑 Expense Details</h2>
+
+      <!-- Daily -->
+      <div class="expense-section">
+        <h3>📅 Daily Expenses</h3>
+        <div id="dailyExpenses" class="expense-list"></div>
+      </div>
+
+      <!-- Monthly -->
+      <div class="expense-section">
+        <h3>📅 Monthly Expenses</h3>
+        <div id="monthlyExpenses" class="expense-list"></div>
+      </div>
+
+      <!-- Yearly -->
+      <div class="expense-section">
+        <h3>📆 Yearly Expenses</h3>
+        <div id="yearlyExpenses" class="expense-list"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Personal Expense Tracker | Designed by Satyajit Pathi</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="style.js"></script>
+  <!-- Confirmation Message -->
+<div id="confirmation"></div>
+
+</body>
+</html>
